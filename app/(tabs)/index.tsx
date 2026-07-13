@@ -1,31 +1,55 @@
-import { StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { useRouter } from "expo-router";
+import { STANDARDS } from "@/lib/standards";
+import { StandardCard } from "@/components/StandardCard";
+import { theme } from "@/lib/theme";
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
+export default function StandardsScreen() {
+  const router = useRouter();
 
-export default function TabOneScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
-    </View>
+    <ScrollView contentContainerStyle={styles.content}>
+      <Text style={styles.brand}>Bench Pin</Text>
+      <Text style={styles.tagline}>
+        Recommended pinouts for the bench — then save your own when the cable
+        is yours.
+      </Text>
+
+      <View style={styles.grid}>
+        {STANDARDS.map((s) => (
+          <StandardCard
+            key={s.id}
+            standard={s}
+            onPress={() => router.push(`/standard/${s.id}`)}
+          />
+        ))}
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+  content: {
+    padding: 24,
+    gap: 16,
+    paddingBottom: 48,
   },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
+  brand: {
+    color: theme.accent,
+    fontSize: 34,
+    fontWeight: "900",
+    letterSpacing: 0.5,
   },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
+  tagline: {
+    color: theme.textMuted,
+    fontSize: 16,
+    lineHeight: 24,
+    maxWidth: 640,
+  },
+  grid: {
+    marginTop: 8,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 14,
   },
 });

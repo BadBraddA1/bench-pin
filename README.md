@@ -33,8 +33,6 @@ iPad: Expo Go works great for trying the flow.
 - Photo overlay: planned next
 - More connectors (Speakon, Socapex, EtherCON, etc.): later
 
-
-
 ## Stack
 
 Expo Router + React Native, AsyncStorage for jobs, dark industrial UI (graphite + copper).

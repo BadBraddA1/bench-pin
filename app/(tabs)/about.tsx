@@ -6,7 +6,7 @@ export default function AboutScreen() {
     <ScrollView contentContainerStyle={styles.content}>
       <Text style={styles.brand}>Bench Pin</Text>
       <Text style={styles.body}>
-        A soldering friend for fogarty-style shop work: remember how cables,
+        A soldering friend for the bench: remember how cables,
         Edison plugs, XLR, and powerCON were pinned when you take them apart.
       </Text>
 
